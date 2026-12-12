@@ -32,7 +32,7 @@ the other board's profile.
 ```sh
 repo init -u https://github.com/LineageOS/android.git -b lineage-16.0
 repo sync -c
-git clone -b lineage-16.0 https://github.com/nomorecoolnicknames/android_device_meizu_m3note device/meizu/m3note
+git clone -b lineage-16.0 https://github.com/ReMeizu/android_device_meizu_m3note device/meizu/m3note
 source build/envsetup.sh
 breakfast m3note
 brunch m3note
@@ -43,7 +43,7 @@ There is no local manifest for this branch. Also required:
 - `device/meizu/mt6755-common` and the MediaTek platform compatibility patches (not public yet).
 - Vendor blobs: `vendor/meizu/m681` and the matching `vendor/meizu/m3note` board profiles and firmware.
 - Kernel images `prebuilt-kernel/Image.gz-dtb-m681` and `Image.gz-dtb-l681`, built from
-  [android_kernel_meizu_mt6755](https://github.com/nomorecoolnicknames/android_kernel_meizu_mt6755) `lineage-16.0`
+  [android_kernel_meizu_mt6755](https://github.com/ReMeizu/android_kernel_meizu_mt6755) `lineage-16.0`
   with `m3note_defconfig`. The build checks them against `prebuilt-kernel/EXPECTED-*.txt`; update those together with the images.
 
 Keep boot verification enabled and check the target revision before installing.
