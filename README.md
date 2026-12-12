@@ -30,8 +30,8 @@ the board profile at boot.
 ```sh
 repo init -u https://github.com/LineageOS/android.git -b lineage-20.0 --git-lfs
 mkdir -p .repo/local_manifests
-curl -L -o .repo/local_manifests/meizu_m3note.xml \
-  https://raw.githubusercontent.com/nomorecoolnicknames/android_local_manifests_meizu/lineage-20.0/meizu_m3note.xml
+curl -fsSL -o .repo/local_manifests/meizu_m3note.xml \
+  https://raw.githubusercontent.com/ReMeizu/android_local_manifests_meizu/lineage-20.0/meizu_m3note.xml
 repo sync -c
 source build/envsetup.sh
 breakfast m3note
@@ -40,9 +40,9 @@ brunch m3note
 
 The local manifest adds:
 
-- [android_kernel_meizu_mt6755](https://github.com/nomorecoolnicknames/android_kernel_meizu_mt6755) `lineage-20.0`, built from source with `m3note_defconfig`;
-- [android_vendor_meizu_m3note](https://github.com/nomorecoolnicknames/android_vendor_meizu_m3note) `lineage-20.0` (both board profiles);
-- [android_device_meizu_common](https://github.com/nomorecoolnicknames/android_device_meizu_common), whose platform patches are applied on `source build/envsetup.sh`.
+- [android_kernel_meizu_mt6755](https://github.com/ReMeizu/android_kernel_meizu_mt6755) `lineage-20.0`, built from source with `m3note_defconfig`;
+- [android_vendor_meizu_m3note](https://github.com/ReMeizu/android_vendor_meizu_m3note) `lineage-20.0` (both board profiles);
+- [android_device_meizu_common](https://github.com/ReMeizu/android_device_meizu_common), whose platform patches are applied on `source build/envsetup.sh`.
 
 A boot image built from the kernel source has not been tested on the phone yet.
 
