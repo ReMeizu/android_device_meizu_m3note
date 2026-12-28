@@ -1588,7 +1588,6 @@ Return<void> RadioImpl::writeSmsToSim(int32_t serial, const SmsWriteArgs& smsWri
     RIL_SMS_WriteArgs args;
     args.status = (int) smsWriteArgs.status;
 
-    int len;
     if (!copyHidlStringToRil(&args.pdu, smsWriteArgs.pdu, pRI)) {
 	return Void();
     }
@@ -2537,7 +2536,6 @@ Return<void> RadioImpl::requestIccSimAuthentication(int32_t serial, int32_t auth
 
     pf.authContext = authContext;
 
-    int len;
     if (!copyHidlStringToRil(&pf.authData, authData, pRI)) {
 	return Void();
     }
@@ -4813,7 +4811,6 @@ int radio::getNetworkSelectionModeResponse(int slotId,
 	RadioResponseInfo responseInfo = {};
 	populateResponseInfo(responseInfo, serial, responseType, e);
 	bool manual = false;
-	int serviceClass;
 	if (response == NULL || responseLen != sizeof(int)) {
 	    RLOGE("getNetworkSelectionModeResponse Invalid response: NULL");
 	    if (e == RIL_E_SUCCESS) responseInfo.error = RadioError::INVALID_RESPONSE;
@@ -5065,7 +5062,6 @@ int radio::getMuteResponse(int slotId,
 	RadioResponseInfo responseInfo = {};
 	populateResponseInfo(responseInfo, serial, responseType, e);
 	bool enable = false;
-	int serviceClass;
 	if (response == NULL || responseLen != sizeof(int)) {
 	    RLOGE("getMuteResponse Invalid response: NULL");
 	    if (e == RIL_E_SUCCESS) responseInfo.error = RadioError::INVALID_RESPONSE;

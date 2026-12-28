@@ -61,3 +61,9 @@ with this product. Power HAL code and the standard audio policy includes
 live there. The board keeps its own `configs/power/fleet_power.json`,
 hardware paths and audio policy. The service is built in this device's
 Soong namespace.
+
+## Radio service
+
+The [HIDL 1.0 module rules and daemon](https://github.com/ReMeizu/android_device_meizu_common/tree/lineage-20.0/ril/mtk)
+are shared by M5c and M3 Note. Sync the matching common tree. Each
+product keeps its own modem headers, vendor libraries and callback layout.
