@@ -53,3 +53,11 @@ The OTA package is the standard LineageOS one. Besides the device name
 passes on the kernel command line (`releasetools/check_board.sh`). It
 accepts the M681 only, because the boot image carries the M681 device tree.
 Installing the package on a phone has not been tested yet.
+
+## Shared Android 13 sources
+
+Sync [device/meizu/common](https://github.com/ReMeizu/android_device_meizu_common/tree/lineage-20.0)
+with this product. Power HAL code and the standard audio policy includes
+live there. The board keeps its own `configs/power/fleet_power.json`,
+hardware paths and audio policy. The service is built in this device's
+Soong namespace.

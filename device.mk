@@ -177,16 +177,12 @@ PRODUCT_PACKAGES += m3note_vendor_symlinks
 # Android 13 reads XML only.  One file per board under
 # /vendor/etc/audio/sku_<board>, picked by ro.boot.product.vendor.sku (set by
 # libinit); the M681 variant (no speaker) is also the /vendor/etc fallback.
-AUDIO_POLICY_CFG_DIR := frameworks/av/services/audiopolicy/config
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/audio/audio_policy_configuration_m681.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_m681/audio_policy_configuration.xml \
     $(LOCAL_PATH)/audio/audio_policy_configuration_l681.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_l681/audio_policy_configuration.xml \
-    $(LOCAL_PATH)/audio/audio_policy_configuration_m681.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
-    $(AUDIO_POLICY_CFG_DIR)/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml \
-    $(AUDIO_POLICY_CFG_DIR)/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
-    $(AUDIO_POLICY_CFG_DIR)/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
-    $(AUDIO_POLICY_CFG_DIR)/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
-    $(AUDIO_POLICY_CFG_DIR)/surround_sound_configuration_5_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/surround_sound_configuration_5_0.xml \
+    $(LOCAL_PATH)/audio/audio_policy_configuration_m681.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml
+include device/meizu/common/audio/volume-and-routing.mk
+PRODUCT_COPY_FILES += \
     frameworks/av/media/libeffects/data/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml
 
 # Keymaster
@@ -200,7 +196,4 @@ PRODUCT_PACKAGES += android.hardware.keymaster@4.0-service
 # AIDL Power HAL with cpufreq floors on policy0/policy4: app launch -> max
 # (1.5 s cap), fling -> 70 % of max, ADPF -> floor while frames miss target.
 # Touch boost stays in the kernel.  Config: configs/power/fleet_power.json.
-PRODUCT_PACKAGES += \
-    android.hardware.power-service.meizu
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/power/fleet_power.json:$(TARGET_COPY_OUT_VENDOR)/etc/power/fleet_power.json
+include device/meizu/common/power/fleet/product.mk
